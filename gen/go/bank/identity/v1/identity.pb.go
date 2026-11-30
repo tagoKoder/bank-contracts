@@ -635,7 +635,8 @@ type StartRegistrationResponse struct {
 	State          RegistrationState      `protobuf:"varint,2,opt,name=state,proto3,enum=bank.identity.v1.RegistrationState" json:"state,omitempty"`
 	CreatedAt      *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	// Presigned uploads
-	Uploads []*PresignedUpload `protobuf:"bytes,4,rep,name=uploads,proto3" json:"uploads,omitempty"`
+	Uploads           []*PresignedUpload `protobuf:"bytes,4,rep,name=uploads,proto3" json:"uploads,omitempty"`
+	RegistrationToken string             `protobuf:"bytes,6,opt,name=registration_token,json=registrationToken,proto3" json:"registration_token,omitempty"` // BFF-only capability; never expose to browser JS
 	// Convenience: correlation id can be returned by BFF/micro as header; keep here optional.
 	CorrelationId string `protobuf:"bytes,5,opt,name=correlation_id,json=correlationId,proto3" json:"correlation_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -698,6 +699,13 @@ func (x *StartRegistrationResponse) GetUploads() []*PresignedUpload {
 		return x.Uploads
 	}
 	return nil
+}
+
+func (x *StartRegistrationResponse) GetRegistrationToken() string {
+	if x != nil {
+		return x.RegistrationToken
+	}
+	return ""
 }
 
 func (x *StartRegistrationResponse) GetCorrelationId() string {
@@ -866,9 +874,11 @@ func (x *Header) GetValue() string {
 // ConfirmRegistrationKycV1Request
 // Confirms that client uploaded the objects. Server validates using S3 HeadObject and/or ETag match.
 type ConfirmRegistrationKycRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	RegistrationId string                 `protobuf:"bytes,1,opt,name=registration_id,json=registrationId,proto3" json:"registration_id,omitempty"` // uuid
-	Objects        []*UploadedObject      `protobuf:"bytes,2,rep,name=objects,proto3" json:"objects,omitempty"`
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	RegistrationId    string                 `protobuf:"bytes,1,opt,name=registration_id,json=registrationId,proto3" json:"registration_id,omitempty"` // uuid
+	Objects           []*UploadedObject      `protobuf:"bytes,2,rep,name=objects,proto3" json:"objects,omitempty"`
+	RegistrationToken string                 `protobuf:"bytes,4,opt,name=registration_token,json=registrationToken,proto3" json:"registration_token,omitempty"` // generated in StartRegistration
+	OtpCode           string                 `protobuf:"bytes,5,opt,name=otp_code,json=otpCode,proto3" json:"otp_code,omitempty"`                               // 6 digits, verified once during KYC confirm
 	// Optional: channel and client context (do not include raw IP/UA; handled via interceptor if needed)
 	Channel       string `protobuf:"bytes,3,opt,name=channel,proto3" json:"channel,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -917,6 +927,20 @@ func (x *ConfirmRegistrationKycRequest) GetObjects() []*UploadedObject {
 		return x.Objects
 	}
 	return nil
+}
+
+func (x *ConfirmRegistrationKycRequest) GetRegistrationToken() string {
+	if x != nil {
+		return x.RegistrationToken
+	}
+	return ""
+}
+
+func (x *ConfirmRegistrationKycRequest) GetOtpCode() string {
+	if x != nil {
+		return x.OtpCode
+	}
+	return ""
 }
 
 func (x *ConfirmRegistrationKycRequest) GetChannel() string {
@@ -2057,13 +2081,14 @@ const file_bank_identity_v1_identity_proto_rawDesc = "" +
 	"\x05phone\x18\b \x01(\tR\x05phone\x121\n" +
 	"\x15id_front_content_type\x18\t \x01(\tR\x12idFrontContentType\x12.\n" +
 	"\x13selfie_content_type\x18\n" +
-	" \x01(\tR\x11selfieContentType\"\x9e\x02\n" +
+	" \x01(\tR\x11selfieContentType\"\xcd\x02\n" +
 	"\x19StartRegistrationResponse\x12'\n" +
 	"\x0fregistration_id\x18\x01 \x01(\tR\x0eregistrationId\x129\n" +
 	"\x05state\x18\x02 \x01(\x0e2#.bank.identity.v1.RegistrationStateR\x05state\x129\n" +
 	"\n" +
 	"created_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12;\n" +
-	"\auploads\x18\x04 \x03(\v2!.bank.identity.v1.PresignedUploadR\auploads\x12%\n" +
+	"\auploads\x18\x04 \x03(\v2!.bank.identity.v1.PresignedUploadR\auploads\x12-\n" +
+	"\x12registration_token\x18\x06 \x01(\tR\x11registrationToken\x12%\n" +
 	"\x0ecorrelation_id\x18\x05 \x01(\tR\rcorrelationId\"\xb5\x02\n" +
 	"\x0fPresignedUpload\x127\n" +
 	"\bdoc_type\x18\x01 \x01(\x0e2\x1c.bank.identity.v1.KycDocTypeR\adocType\x12\x16\n" +
@@ -2077,10 +2102,12 @@ const file_bank_identity_v1_identity_proto_rawDesc = "" +
 	"\x12expires_in_seconds\x18\b \x01(\x03R\x10expiresInSeconds\"2\n" +
 	"\x06Header\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value\"\x9e\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value\"\xe8\x01\n" +
 	"\x1dConfirmRegistrationKycRequest\x12'\n" +
 	"\x0fregistration_id\x18\x01 \x01(\tR\x0eregistrationId\x12:\n" +
-	"\aobjects\x18\x02 \x03(\v2 .bank.identity.v1.UploadedObjectR\aobjects\x12\x18\n" +
+	"\aobjects\x18\x02 \x03(\v2 .bank.identity.v1.UploadedObjectR\aobjects\x12-\n" +
+	"\x12registration_token\x18\x04 \x01(\tR\x11registrationToken\x12\x19\n" +
+	"\botp_code\x18\x05 \x01(\tR\aotpCode\x12\x18\n" +
 	"\achannel\x18\x03 \x01(\tR\achannel\"\xc9\x01\n" +
 	"\x0eUploadedObject\x127\n" +
 	"\bdoc_type\x18\x01 \x01(\x0e2\x1c.bank.identity.v1.KycDocTypeR\adocType\x12\x16\n" +
