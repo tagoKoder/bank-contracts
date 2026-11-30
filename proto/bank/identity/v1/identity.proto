@@ -149,6 +149,7 @@ message StartRegistrationResponse {
 
   // Presigned uploads
   repeated PresignedUpload uploads = 4;
+  string registration_token = 6; // BFF-only capability; never expose to browser JS
 
   // Convenience: correlation id can be returned by BFF/micro as header; keep here optional.
   string correlation_id = 5;
@@ -184,6 +185,8 @@ message ConfirmRegistrationKycRequest {
   string registration_id = 1; // uuid
 
   repeated UploadedObject objects = 2;
+  string registration_token = 4; // generated in StartRegistration
+  string otp_code = 5; // 6 digits, verified once during KYC confirm
 
   // Optional: channel and client context (do not include raw IP/UA; handled via interceptor if needed)
   string channel = 3;
