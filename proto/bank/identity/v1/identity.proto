@@ -17,6 +17,8 @@ service OnboardingService {
   // Start user registration (KYC) — v1 presigned flow
   rpc StartRegistration(StartRegistrationRequest) returns (StartRegistrationResponse);
 
+  rpc VerifyRegistrationEmail(VerifyRegistrationEmailRequest) returns (VerifyRegistrationEmailResponse);
+
   // Confirm uploaded KYC objects — v1
   rpc ConfirmRegistrationKyc(ConfirmRegistrationKycRequest) returns (ConfirmRegistrationKycResponse);
   // NEW: Paso D — Activación (orquesta Accounts + Ledger)
@@ -73,6 +75,7 @@ enum RegistrationState {
   REGISTRATION_STATE_CONSENTED = 3;
   REGISTRATION_STATE_ACTIVATED = 4;
   REGISTRATION_STATE_REJECTED = 5;
+  REGISTRATION_STATE_KYC_CONFIRMED = 6;
 }
 
 // =========================================================
@@ -179,6 +182,17 @@ message Header {
   string value = 2;
 }
 
+message VerifyRegistrationEmailRequest {
+  string registration_id = 1;
+  string registration_token = 2;
+  string otp_code = 3;
+}
+
+message VerifyRegistrationEmailResponse {
+  string registration_id = 1;
+  bool verified = 2;
+}
+
 // ConfirmRegistrationKycV1Request
 // Confirms that client uploaded the objects. Server validates using S3 HeadObject and/or ETag match.
 message ConfirmRegistrationKycRequest {
@@ -186,7 +200,7 @@ message ConfirmRegistrationKycRequest {
 
   repeated UploadedObject objects = 2;
   string registration_token = 4; // generated in StartRegistration
-  string otp_code = 5; // 6 digits, verified once during KYC confirm
+  string otp_code = 5 [deprecated = true]; // 6 digits, verified once during KYC confirm
 
   // Optional: channel and client context (do not include raw IP/UA; handled via interceptor if needed)
   string channel = 3;
