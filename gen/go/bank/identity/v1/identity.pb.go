@@ -187,6 +187,7 @@ const (
 	RegistrationState_REGISTRATION_STATE_CONSENTED        RegistrationState = 3
 	RegistrationState_REGISTRATION_STATE_ACTIVATED        RegistrationState = 4
 	RegistrationState_REGISTRATION_STATE_REJECTED         RegistrationState = 5
+	RegistrationState_REGISTRATION_STATE_KYC_CONFIRMED    RegistrationState = 6
 )
 
 // Enum value maps for RegistrationState.
@@ -198,6 +199,7 @@ var (
 		3: "REGISTRATION_STATE_CONSENTED",
 		4: "REGISTRATION_STATE_ACTIVATED",
 		5: "REGISTRATION_STATE_REJECTED",
+		6: "REGISTRATION_STATE_KYC_CONFIRMED",
 	}
 	RegistrationState_value = map[string]int32{
 		"REGISTRATION_STATE_UNSPECIFIED":      0,
@@ -206,6 +208,7 @@ var (
 		"REGISTRATION_STATE_CONSENTED":        3,
 		"REGISTRATION_STATE_ACTIVATED":        4,
 		"REGISTRATION_STATE_REJECTED":         5,
+		"REGISTRATION_STATE_KYC_CONFIRMED":    6,
 	}
 )
 
@@ -871,6 +874,118 @@ func (x *Header) GetValue() string {
 	return ""
 }
 
+type VerifyRegistrationEmailRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	RegistrationId    string                 `protobuf:"bytes,1,opt,name=registration_id,json=registrationId,proto3" json:"registration_id,omitempty"`
+	RegistrationToken string                 `protobuf:"bytes,2,opt,name=registration_token,json=registrationToken,proto3" json:"registration_token,omitempty"`
+	OtpCode           string                 `protobuf:"bytes,3,opt,name=otp_code,json=otpCode,proto3" json:"otp_code,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *VerifyRegistrationEmailRequest) Reset() {
+	*x = VerifyRegistrationEmailRequest{}
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VerifyRegistrationEmailRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VerifyRegistrationEmailRequest) ProtoMessage() {}
+
+func (x *VerifyRegistrationEmailRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VerifyRegistrationEmailRequest.ProtoReflect.Descriptor instead.
+func (*VerifyRegistrationEmailRequest) Descriptor() ([]byte, []int) {
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *VerifyRegistrationEmailRequest) GetRegistrationId() string {
+	if x != nil {
+		return x.RegistrationId
+	}
+	return ""
+}
+
+func (x *VerifyRegistrationEmailRequest) GetRegistrationToken() string {
+	if x != nil {
+		return x.RegistrationToken
+	}
+	return ""
+}
+
+func (x *VerifyRegistrationEmailRequest) GetOtpCode() string {
+	if x != nil {
+		return x.OtpCode
+	}
+	return ""
+}
+
+type VerifyRegistrationEmailResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	RegistrationId string                 `protobuf:"bytes,1,opt,name=registration_id,json=registrationId,proto3" json:"registration_id,omitempty"`
+	Verified       bool                   `protobuf:"varint,2,opt,name=verified,proto3" json:"verified,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *VerifyRegistrationEmailResponse) Reset() {
+	*x = VerifyRegistrationEmailResponse{}
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VerifyRegistrationEmailResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VerifyRegistrationEmailResponse) ProtoMessage() {}
+
+func (x *VerifyRegistrationEmailResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VerifyRegistrationEmailResponse.ProtoReflect.Descriptor instead.
+func (*VerifyRegistrationEmailResponse) Descriptor() ([]byte, []int) {
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *VerifyRegistrationEmailResponse) GetRegistrationId() string {
+	if x != nil {
+		return x.RegistrationId
+	}
+	return ""
+}
+
+func (x *VerifyRegistrationEmailResponse) GetVerified() bool {
+	if x != nil {
+		return x.Verified
+	}
+	return false
+}
+
 // ConfirmRegistrationKycV1Request
 // Confirms that client uploaded the objects. Server validates using S3 HeadObject and/or ETag match.
 type ConfirmRegistrationKycRequest struct {
@@ -878,7 +993,8 @@ type ConfirmRegistrationKycRequest struct {
 	RegistrationId    string                 `protobuf:"bytes,1,opt,name=registration_id,json=registrationId,proto3" json:"registration_id,omitempty"` // uuid
 	Objects           []*UploadedObject      `protobuf:"bytes,2,rep,name=objects,proto3" json:"objects,omitempty"`
 	RegistrationToken string                 `protobuf:"bytes,4,opt,name=registration_token,json=registrationToken,proto3" json:"registration_token,omitempty"` // generated in StartRegistration
-	OtpCode           string                 `protobuf:"bytes,5,opt,name=otp_code,json=otpCode,proto3" json:"otp_code,omitempty"`                               // 6 digits, verified once during KYC confirm
+	// Deprecated: Marked as deprecated in bank/identity/v1/identity.proto.
+	OtpCode string `protobuf:"bytes,5,opt,name=otp_code,json=otpCode,proto3" json:"otp_code,omitempty"` // 6 digits, verified once during KYC confirm
 	// Optional: channel and client context (do not include raw IP/UA; handled via interceptor if needed)
 	Channel       string `protobuf:"bytes,3,opt,name=channel,proto3" json:"channel,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -887,7 +1003,7 @@ type ConfirmRegistrationKycRequest struct {
 
 func (x *ConfirmRegistrationKycRequest) Reset() {
 	*x = ConfirmRegistrationKycRequest{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[7]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -899,7 +1015,7 @@ func (x *ConfirmRegistrationKycRequest) String() string {
 func (*ConfirmRegistrationKycRequest) ProtoMessage() {}
 
 func (x *ConfirmRegistrationKycRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[7]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -912,7 +1028,7 @@ func (x *ConfirmRegistrationKycRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmRegistrationKycRequest.ProtoReflect.Descriptor instead.
 func (*ConfirmRegistrationKycRequest) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{7}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ConfirmRegistrationKycRequest) GetRegistrationId() string {
@@ -936,6 +1052,7 @@ func (x *ConfirmRegistrationKycRequest) GetRegistrationToken() string {
 	return ""
 }
 
+// Deprecated: Marked as deprecated in bank/identity/v1/identity.proto.
 func (x *ConfirmRegistrationKycRequest) GetOtpCode() string {
 	if x != nil {
 		return x.OtpCode
@@ -967,7 +1084,7 @@ type UploadedObject struct {
 
 func (x *UploadedObject) Reset() {
 	*x = UploadedObject{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[8]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -979,7 +1096,7 @@ func (x *UploadedObject) String() string {
 func (*UploadedObject) ProtoMessage() {}
 
 func (x *UploadedObject) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[8]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -992,7 +1109,7 @@ func (x *UploadedObject) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadedObject.ProtoReflect.Descriptor instead.
 func (*UploadedObject) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{8}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *UploadedObject) GetDocType() KycDocType {
@@ -1051,7 +1168,7 @@ type ConfirmRegistrationKycResponse struct {
 
 func (x *ConfirmRegistrationKycResponse) Reset() {
 	*x = ConfirmRegistrationKycResponse{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[9]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1063,7 +1180,7 @@ func (x *ConfirmRegistrationKycResponse) String() string {
 func (*ConfirmRegistrationKycResponse) ProtoMessage() {}
 
 func (x *ConfirmRegistrationKycResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[9]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1076,7 +1193,7 @@ func (x *ConfirmRegistrationKycResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmRegistrationKycResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmRegistrationKycResponse) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{9}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ConfirmRegistrationKycResponse) GetRegistrationId() string {
@@ -1128,7 +1245,7 @@ type KycObjectStatus struct {
 
 func (x *KycObjectStatus) Reset() {
 	*x = KycObjectStatus{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[10]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1140,7 +1257,7 @@ func (x *KycObjectStatus) String() string {
 func (*KycObjectStatus) ProtoMessage() {}
 
 func (x *KycObjectStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[10]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1153,7 +1270,7 @@ func (x *KycObjectStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KycObjectStatus.ProtoReflect.Descriptor instead.
 func (*KycObjectStatus) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{10}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *KycObjectStatus) GetDocType() KycDocType {
@@ -1201,7 +1318,7 @@ type StartOidcLoginRequest struct {
 
 func (x *StartOidcLoginRequest) Reset() {
 	*x = StartOidcLoginRequest{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[11]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1213,7 +1330,7 @@ func (x *StartOidcLoginRequest) String() string {
 func (*StartOidcLoginRequest) ProtoMessage() {}
 
 func (x *StartOidcLoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[11]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1226,7 +1343,7 @@ func (x *StartOidcLoginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartOidcLoginRequest.ProtoReflect.Descriptor instead.
 func (*StartOidcLoginRequest) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{11}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *StartOidcLoginRequest) GetChannel() string {
@@ -1253,7 +1370,7 @@ type StartOidcLoginResponse struct {
 
 func (x *StartOidcLoginResponse) Reset() {
 	*x = StartOidcLoginResponse{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[12]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1265,7 +1382,7 @@ func (x *StartOidcLoginResponse) String() string {
 func (*StartOidcLoginResponse) ProtoMessage() {}
 
 func (x *StartOidcLoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[12]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1278,7 +1395,7 @@ func (x *StartOidcLoginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartOidcLoginResponse.ProtoReflect.Descriptor instead.
 func (*StartOidcLoginResponse) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{12}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *StartOidcLoginResponse) GetAuthorizationUrl() string {
@@ -1308,7 +1425,7 @@ type CompleteOidcLoginRequest struct {
 
 func (x *CompleteOidcLoginRequest) Reset() {
 	*x = CompleteOidcLoginRequest{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[13]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1320,7 +1437,7 @@ func (x *CompleteOidcLoginRequest) String() string {
 func (*CompleteOidcLoginRequest) ProtoMessage() {}
 
 func (x *CompleteOidcLoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[13]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1333,7 +1450,7 @@ func (x *CompleteOidcLoginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteOidcLoginRequest.ProtoReflect.Descriptor instead.
 func (*CompleteOidcLoginRequest) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{13}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *CompleteOidcLoginRequest) GetCode() string {
@@ -1386,7 +1503,7 @@ type CompleteOidcLoginResponse struct {
 
 func (x *CompleteOidcLoginResponse) Reset() {
 	*x = CompleteOidcLoginResponse{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[14]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1398,7 +1515,7 @@ func (x *CompleteOidcLoginResponse) String() string {
 func (*CompleteOidcLoginResponse) ProtoMessage() {}
 
 func (x *CompleteOidcLoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[14]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1411,7 +1528,7 @@ func (x *CompleteOidcLoginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteOidcLoginResponse.ProtoReflect.Descriptor instead.
 func (*CompleteOidcLoginResponse) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{14}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *CompleteOidcLoginResponse) GetIdentityId() string {
@@ -1474,7 +1591,7 @@ type OidcUser struct {
 
 func (x *OidcUser) Reset() {
 	*x = OidcUser{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[15]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1486,7 +1603,7 @@ func (x *OidcUser) String() string {
 func (*OidcUser) ProtoMessage() {}
 
 func (x *OidcUser) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[15]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1499,7 +1616,7 @@ func (x *OidcUser) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OidcUser.ProtoReflect.Descriptor instead.
 func (*OidcUser) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{15}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *OidcUser) GetName() string {
@@ -1534,7 +1651,7 @@ type RefreshSessionRequest struct {
 
 func (x *RefreshSessionRequest) Reset() {
 	*x = RefreshSessionRequest{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[16]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1546,7 +1663,7 @@ func (x *RefreshSessionRequest) String() string {
 func (*RefreshSessionRequest) ProtoMessage() {}
 
 func (x *RefreshSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[16]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1559,7 +1676,7 @@ func (x *RefreshSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshSessionRequest.ProtoReflect.Descriptor instead.
 func (*RefreshSessionRequest) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{16}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *RefreshSessionRequest) GetSessionId() string {
@@ -1596,7 +1713,7 @@ type RefreshSessionResponse struct {
 
 func (x *RefreshSessionResponse) Reset() {
 	*x = RefreshSessionResponse{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[17]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1608,7 +1725,7 @@ func (x *RefreshSessionResponse) String() string {
 func (*RefreshSessionResponse) ProtoMessage() {}
 
 func (x *RefreshSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[17]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1621,7 +1738,7 @@ func (x *RefreshSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshSessionResponse.ProtoReflect.Descriptor instead.
 func (*RefreshSessionResponse) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{17}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *RefreshSessionResponse) GetSessionId() string {
@@ -1661,7 +1778,7 @@ type LogoutSessionRequest struct {
 
 func (x *LogoutSessionRequest) Reset() {
 	*x = LogoutSessionRequest{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[18]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1673,7 +1790,7 @@ func (x *LogoutSessionRequest) String() string {
 func (*LogoutSessionRequest) ProtoMessage() {}
 
 func (x *LogoutSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[18]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1686,7 +1803,7 @@ func (x *LogoutSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogoutSessionRequest.ProtoReflect.Descriptor instead.
 func (*LogoutSessionRequest) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{18}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *LogoutSessionRequest) GetSessionId() string {
@@ -1705,7 +1822,7 @@ type LogoutSessionResponse struct {
 
 func (x *LogoutSessionResponse) Reset() {
 	*x = LogoutSessionResponse{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[19]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1717,7 +1834,7 @@ func (x *LogoutSessionResponse) String() string {
 func (*LogoutSessionResponse) ProtoMessage() {}
 
 func (x *LogoutSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[19]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1730,7 +1847,7 @@ func (x *LogoutSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogoutSessionResponse.ProtoReflect.Descriptor instead.
 func (*LogoutSessionResponse) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{19}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *LogoutSessionResponse) GetSuccess() bool {
@@ -1751,7 +1868,7 @@ type GetSessionInfoRequest struct {
 
 func (x *GetSessionInfoRequest) Reset() {
 	*x = GetSessionInfoRequest{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[20]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1763,7 +1880,7 @@ func (x *GetSessionInfoRequest) String() string {
 func (*GetSessionInfoRequest) ProtoMessage() {}
 
 func (x *GetSessionInfoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[20]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1776,7 +1893,7 @@ func (x *GetSessionInfoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSessionInfoRequest.ProtoReflect.Descriptor instead.
 func (*GetSessionInfoRequest) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{20}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *GetSessionInfoRequest) GetSessionId() string {
@@ -1817,7 +1934,7 @@ type GetSessionInfoResponse struct {
 
 func (x *GetSessionInfoResponse) Reset() {
 	*x = GetSessionInfoResponse{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[21]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1829,7 +1946,7 @@ func (x *GetSessionInfoResponse) String() string {
 func (*GetSessionInfoResponse) ProtoMessage() {}
 
 func (x *GetSessionInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[21]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1842,7 +1959,7 @@ func (x *GetSessionInfoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSessionInfoResponse.ProtoReflect.Descriptor instead.
 func (*GetSessionInfoResponse) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{21}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetSessionInfoResponse) GetIdentityId() string {
@@ -1920,7 +2037,7 @@ type ResolvePrincipalRequest struct {
 
 func (x *ResolvePrincipalRequest) Reset() {
 	*x = ResolvePrincipalRequest{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[22]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1932,7 +2049,7 @@ func (x *ResolvePrincipalRequest) String() string {
 func (*ResolvePrincipalRequest) ProtoMessage() {}
 
 func (x *ResolvePrincipalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[22]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1945,7 +2062,7 @@ func (x *ResolvePrincipalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolvePrincipalRequest.ProtoReflect.Descriptor instead.
 func (*ResolvePrincipalRequest) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{22}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ResolvePrincipalRequest) GetRequireCustomerLink() bool {
@@ -1975,7 +2092,7 @@ type ResolvePrincipalResponse struct {
 
 func (x *ResolvePrincipalResponse) Reset() {
 	*x = ResolvePrincipalResponse{}
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[23]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1987,7 +2104,7 @@ func (x *ResolvePrincipalResponse) String() string {
 func (*ResolvePrincipalResponse) ProtoMessage() {}
 
 func (x *ResolvePrincipalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_bank_identity_v1_identity_proto_msgTypes[23]
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2000,7 +2117,7 @@ func (x *ResolvePrincipalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolvePrincipalResponse.ProtoReflect.Descriptor instead.
 func (*ResolvePrincipalResponse) Descriptor() ([]byte, []int) {
-	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{23}
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ResolvePrincipalResponse) GetSubjectIdOidc() string {
@@ -2102,12 +2219,19 @@ const file_bank_identity_v1_identity_proto_rawDesc = "" +
 	"\x12expires_in_seconds\x18\b \x01(\x03R\x10expiresInSeconds\"2\n" +
 	"\x06Header\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value\"\xe8\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value\"\x93\x01\n" +
+	"\x1eVerifyRegistrationEmailRequest\x12'\n" +
+	"\x0fregistration_id\x18\x01 \x01(\tR\x0eregistrationId\x12-\n" +
+	"\x12registration_token\x18\x02 \x01(\tR\x11registrationToken\x12\x19\n" +
+	"\botp_code\x18\x03 \x01(\tR\aotpCode\"f\n" +
+	"\x1fVerifyRegistrationEmailResponse\x12'\n" +
+	"\x0fregistration_id\x18\x01 \x01(\tR\x0eregistrationId\x12\x1a\n" +
+	"\bverified\x18\x02 \x01(\bR\bverified\"\xec\x01\n" +
 	"\x1dConfirmRegistrationKycRequest\x12'\n" +
 	"\x0fregistration_id\x18\x01 \x01(\tR\x0eregistrationId\x12:\n" +
 	"\aobjects\x18\x02 \x03(\v2 .bank.identity.v1.UploadedObjectR\aobjects\x12-\n" +
-	"\x12registration_token\x18\x04 \x01(\tR\x11registrationToken\x12\x19\n" +
-	"\botp_code\x18\x05 \x01(\tR\aotpCode\x12\x18\n" +
+	"\x12registration_token\x18\x04 \x01(\tR\x11registrationToken\x12\x1d\n" +
+	"\botp_code\x18\x05 \x01(\tB\x02\x18\x01R\aotpCode\x12\x18\n" +
 	"\achannel\x18\x03 \x01(\tR\achannel\"\xc9\x01\n" +
 	"\x0eUploadedObject\x127\n" +
 	"\bdoc_type\x18\x01 \x01(\x0e2\x1c.bank.identity.v1.KycDocTypeR\adocType\x12\x16\n" +
@@ -2218,16 +2342,18 @@ const file_bank_identity_v1_identity_proto_rawDesc = "" +
 	"\x0fKycUploadStatus\x12!\n" +
 	"\x1dKYC_UPLOAD_STATUS_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19KYC_UPLOAD_STATUS_PENDING\x10\x01\x12\x1f\n" +
-	"\x1bKYC_UPLOAD_STATUS_CONFIRMED\x10\x02*\xe5\x01\n" +
+	"\x1bKYC_UPLOAD_STATUS_CONFIRMED\x10\x02*\x8b\x02\n" +
 	"\x11RegistrationState\x12\"\n" +
 	"\x1eREGISTRATION_STATE_UNSPECIFIED\x10\x00\x12\x1e\n" +
 	"\x1aREGISTRATION_STATE_STARTED\x10\x01\x12'\n" +
 	"#REGISTRATION_STATE_CONTACT_VERIFIED\x10\x02\x12 \n" +
 	"\x1cREGISTRATION_STATE_CONSENTED\x10\x03\x12 \n" +
 	"\x1cREGISTRATION_STATE_ACTIVATED\x10\x04\x12\x1f\n" +
-	"\x1bREGISTRATION_STATE_REJECTED\x10\x052\xf5\x02\n" +
+	"\x1bREGISTRATION_STATE_REJECTED\x10\x05\x12$\n" +
+	" REGISTRATION_STATE_KYC_CONFIRMED\x10\x062\xf5\x03\n" +
 	"\x11OnboardingService\x12l\n" +
-	"\x11StartRegistration\x12*.bank.identity.v1.StartRegistrationRequest\x1a+.bank.identity.v1.StartRegistrationResponse\x12{\n" +
+	"\x11StartRegistration\x12*.bank.identity.v1.StartRegistrationRequest\x1a+.bank.identity.v1.StartRegistrationResponse\x12~\n" +
+	"\x17VerifyRegistrationEmail\x120.bank.identity.v1.VerifyRegistrationEmailRequest\x1a1.bank.identity.v1.VerifyRegistrationEmailResponse\x12{\n" +
 	"\x16ConfirmRegistrationKyc\x12/.bank.identity.v1.ConfirmRegistrationKycRequest\x1a0.bank.identity.v1.ConfirmRegistrationKycResponse\x12u\n" +
 	"\x14ActivateRegistration\x12-.bank.identity.v1.ActivateRegistrationRequest\x1a..bank.identity.v1.ActivateRegistrationResponse2\x90\x04\n" +
 	"\x0fOidcAuthService\x12c\n" +
@@ -2253,76 +2379,80 @@ func file_bank_identity_v1_identity_proto_rawDescGZIP() []byte {
 }
 
 var file_bank_identity_v1_identity_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_bank_identity_v1_identity_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_bank_identity_v1_identity_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
 var file_bank_identity_v1_identity_proto_goTypes = []any{
-	(OccupationType)(0),                    // 0: bank.identity.v1.OccupationType
-	(KycDocType)(0),                        // 1: bank.identity.v1.KycDocType
-	(KycUploadStatus)(0),                   // 2: bank.identity.v1.KycUploadStatus
-	(RegistrationState)(0),                 // 3: bank.identity.v1.RegistrationState
-	(*ActivateRegistrationRequest)(nil),    // 4: bank.identity.v1.ActivateRegistrationRequest
-	(*ActivatedAccount)(nil),               // 5: bank.identity.v1.ActivatedAccount
-	(*ActivateRegistrationResponse)(nil),   // 6: bank.identity.v1.ActivateRegistrationResponse
-	(*StartRegistrationRequest)(nil),       // 7: bank.identity.v1.StartRegistrationRequest
-	(*StartRegistrationResponse)(nil),      // 8: bank.identity.v1.StartRegistrationResponse
-	(*PresignedUpload)(nil),                // 9: bank.identity.v1.PresignedUpload
-	(*Header)(nil),                         // 10: bank.identity.v1.Header
-	(*ConfirmRegistrationKycRequest)(nil),  // 11: bank.identity.v1.ConfirmRegistrationKycRequest
-	(*UploadedObject)(nil),                 // 12: bank.identity.v1.UploadedObject
-	(*ConfirmRegistrationKycResponse)(nil), // 13: bank.identity.v1.ConfirmRegistrationKycResponse
-	(*KycObjectStatus)(nil),                // 14: bank.identity.v1.KycObjectStatus
-	(*StartOidcLoginRequest)(nil),          // 15: bank.identity.v1.StartOidcLoginRequest
-	(*StartOidcLoginResponse)(nil),         // 16: bank.identity.v1.StartOidcLoginResponse
-	(*CompleteOidcLoginRequest)(nil),       // 17: bank.identity.v1.CompleteOidcLoginRequest
-	(*CompleteOidcLoginResponse)(nil),      // 18: bank.identity.v1.CompleteOidcLoginResponse
-	(*OidcUser)(nil),                       // 19: bank.identity.v1.OidcUser
-	(*RefreshSessionRequest)(nil),          // 20: bank.identity.v1.RefreshSessionRequest
-	(*RefreshSessionResponse)(nil),         // 21: bank.identity.v1.RefreshSessionResponse
-	(*LogoutSessionRequest)(nil),           // 22: bank.identity.v1.LogoutSessionRequest
-	(*LogoutSessionResponse)(nil),          // 23: bank.identity.v1.LogoutSessionResponse
-	(*GetSessionInfoRequest)(nil),          // 24: bank.identity.v1.GetSessionInfoRequest
-	(*GetSessionInfoResponse)(nil),         // 25: bank.identity.v1.GetSessionInfoResponse
-	(*ResolvePrincipalRequest)(nil),        // 26: bank.identity.v1.ResolvePrincipalRequest
-	(*ResolvePrincipalResponse)(nil),       // 27: bank.identity.v1.ResolvePrincipalResponse
-	(*timestamppb.Timestamp)(nil),          // 28: google.protobuf.Timestamp
+	(OccupationType)(0),                     // 0: bank.identity.v1.OccupationType
+	(KycDocType)(0),                         // 1: bank.identity.v1.KycDocType
+	(KycUploadStatus)(0),                    // 2: bank.identity.v1.KycUploadStatus
+	(RegistrationState)(0),                  // 3: bank.identity.v1.RegistrationState
+	(*ActivateRegistrationRequest)(nil),     // 4: bank.identity.v1.ActivateRegistrationRequest
+	(*ActivatedAccount)(nil),                // 5: bank.identity.v1.ActivatedAccount
+	(*ActivateRegistrationResponse)(nil),    // 6: bank.identity.v1.ActivateRegistrationResponse
+	(*StartRegistrationRequest)(nil),        // 7: bank.identity.v1.StartRegistrationRequest
+	(*StartRegistrationResponse)(nil),       // 8: bank.identity.v1.StartRegistrationResponse
+	(*PresignedUpload)(nil),                 // 9: bank.identity.v1.PresignedUpload
+	(*Header)(nil),                          // 10: bank.identity.v1.Header
+	(*VerifyRegistrationEmailRequest)(nil),  // 11: bank.identity.v1.VerifyRegistrationEmailRequest
+	(*VerifyRegistrationEmailResponse)(nil), // 12: bank.identity.v1.VerifyRegistrationEmailResponse
+	(*ConfirmRegistrationKycRequest)(nil),   // 13: bank.identity.v1.ConfirmRegistrationKycRequest
+	(*UploadedObject)(nil),                  // 14: bank.identity.v1.UploadedObject
+	(*ConfirmRegistrationKycResponse)(nil),  // 15: bank.identity.v1.ConfirmRegistrationKycResponse
+	(*KycObjectStatus)(nil),                 // 16: bank.identity.v1.KycObjectStatus
+	(*StartOidcLoginRequest)(nil),           // 17: bank.identity.v1.StartOidcLoginRequest
+	(*StartOidcLoginResponse)(nil),          // 18: bank.identity.v1.StartOidcLoginResponse
+	(*CompleteOidcLoginRequest)(nil),        // 19: bank.identity.v1.CompleteOidcLoginRequest
+	(*CompleteOidcLoginResponse)(nil),       // 20: bank.identity.v1.CompleteOidcLoginResponse
+	(*OidcUser)(nil),                        // 21: bank.identity.v1.OidcUser
+	(*RefreshSessionRequest)(nil),           // 22: bank.identity.v1.RefreshSessionRequest
+	(*RefreshSessionResponse)(nil),          // 23: bank.identity.v1.RefreshSessionResponse
+	(*LogoutSessionRequest)(nil),            // 24: bank.identity.v1.LogoutSessionRequest
+	(*LogoutSessionResponse)(nil),           // 25: bank.identity.v1.LogoutSessionResponse
+	(*GetSessionInfoRequest)(nil),           // 26: bank.identity.v1.GetSessionInfoRequest
+	(*GetSessionInfoResponse)(nil),          // 27: bank.identity.v1.GetSessionInfoResponse
+	(*ResolvePrincipalRequest)(nil),         // 28: bank.identity.v1.ResolvePrincipalRequest
+	(*ResolvePrincipalResponse)(nil),        // 29: bank.identity.v1.ResolvePrincipalResponse
+	(*timestamppb.Timestamp)(nil),           // 30: google.protobuf.Timestamp
 }
 var file_bank_identity_v1_identity_proto_depIdxs = []int32{
 	3,  // 0: bank.identity.v1.ActivateRegistrationResponse.state:type_name -> bank.identity.v1.RegistrationState
 	5,  // 1: bank.identity.v1.ActivateRegistrationResponse.accounts:type_name -> bank.identity.v1.ActivatedAccount
 	0,  // 2: bank.identity.v1.StartRegistrationRequest.occupation_type:type_name -> bank.identity.v1.OccupationType
 	3,  // 3: bank.identity.v1.StartRegistrationResponse.state:type_name -> bank.identity.v1.RegistrationState
-	28, // 4: bank.identity.v1.StartRegistrationResponse.created_at:type_name -> google.protobuf.Timestamp
+	30, // 4: bank.identity.v1.StartRegistrationResponse.created_at:type_name -> google.protobuf.Timestamp
 	9,  // 5: bank.identity.v1.StartRegistrationResponse.uploads:type_name -> bank.identity.v1.PresignedUpload
 	1,  // 6: bank.identity.v1.PresignedUpload.doc_type:type_name -> bank.identity.v1.KycDocType
 	10, // 7: bank.identity.v1.PresignedUpload.headers:type_name -> bank.identity.v1.Header
-	12, // 8: bank.identity.v1.ConfirmRegistrationKycRequest.objects:type_name -> bank.identity.v1.UploadedObject
+	14, // 8: bank.identity.v1.ConfirmRegistrationKycRequest.objects:type_name -> bank.identity.v1.UploadedObject
 	1,  // 9: bank.identity.v1.UploadedObject.doc_type:type_name -> bank.identity.v1.KycDocType
 	3,  // 10: bank.identity.v1.ConfirmRegistrationKycResponse.state:type_name -> bank.identity.v1.RegistrationState
-	14, // 11: bank.identity.v1.ConfirmRegistrationKycResponse.statuses:type_name -> bank.identity.v1.KycObjectStatus
-	28, // 12: bank.identity.v1.ConfirmRegistrationKycResponse.confirmed_at:type_name -> google.protobuf.Timestamp
+	16, // 11: bank.identity.v1.ConfirmRegistrationKycResponse.statuses:type_name -> bank.identity.v1.KycObjectStatus
+	30, // 12: bank.identity.v1.ConfirmRegistrationKycResponse.confirmed_at:type_name -> google.protobuf.Timestamp
 	1,  // 13: bank.identity.v1.KycObjectStatus.doc_type:type_name -> bank.identity.v1.KycDocType
 	2,  // 14: bank.identity.v1.KycObjectStatus.status:type_name -> bank.identity.v1.KycUploadStatus
-	19, // 15: bank.identity.v1.CompleteOidcLoginResponse.user:type_name -> bank.identity.v1.OidcUser
-	19, // 16: bank.identity.v1.GetSessionInfoResponse.user:type_name -> bank.identity.v1.OidcUser
+	21, // 15: bank.identity.v1.CompleteOidcLoginResponse.user:type_name -> bank.identity.v1.OidcUser
+	21, // 16: bank.identity.v1.GetSessionInfoResponse.user:type_name -> bank.identity.v1.OidcUser
 	7,  // 17: bank.identity.v1.OnboardingService.StartRegistration:input_type -> bank.identity.v1.StartRegistrationRequest
-	11, // 18: bank.identity.v1.OnboardingService.ConfirmRegistrationKyc:input_type -> bank.identity.v1.ConfirmRegistrationKycRequest
-	4,  // 19: bank.identity.v1.OnboardingService.ActivateRegistration:input_type -> bank.identity.v1.ActivateRegistrationRequest
-	15, // 20: bank.identity.v1.OidcAuthService.StartOidcLogin:input_type -> bank.identity.v1.StartOidcLoginRequest
-	17, // 21: bank.identity.v1.OidcAuthService.CompleteOidcLogin:input_type -> bank.identity.v1.CompleteOidcLoginRequest
-	20, // 22: bank.identity.v1.OidcAuthService.RefreshSession:input_type -> bank.identity.v1.RefreshSessionRequest
-	22, // 23: bank.identity.v1.OidcAuthService.LogoutSession:input_type -> bank.identity.v1.LogoutSessionRequest
-	24, // 24: bank.identity.v1.OidcAuthService.GetSessionInfo:input_type -> bank.identity.v1.GetSessionInfoRequest
-	26, // 25: bank.identity.v1.PrincipalService.ResolvePrincipal:input_type -> bank.identity.v1.ResolvePrincipalRequest
-	8,  // 26: bank.identity.v1.OnboardingService.StartRegistration:output_type -> bank.identity.v1.StartRegistrationResponse
-	13, // 27: bank.identity.v1.OnboardingService.ConfirmRegistrationKyc:output_type -> bank.identity.v1.ConfirmRegistrationKycResponse
-	6,  // 28: bank.identity.v1.OnboardingService.ActivateRegistration:output_type -> bank.identity.v1.ActivateRegistrationResponse
-	16, // 29: bank.identity.v1.OidcAuthService.StartOidcLogin:output_type -> bank.identity.v1.StartOidcLoginResponse
-	18, // 30: bank.identity.v1.OidcAuthService.CompleteOidcLogin:output_type -> bank.identity.v1.CompleteOidcLoginResponse
-	21, // 31: bank.identity.v1.OidcAuthService.RefreshSession:output_type -> bank.identity.v1.RefreshSessionResponse
-	23, // 32: bank.identity.v1.OidcAuthService.LogoutSession:output_type -> bank.identity.v1.LogoutSessionResponse
-	25, // 33: bank.identity.v1.OidcAuthService.GetSessionInfo:output_type -> bank.identity.v1.GetSessionInfoResponse
-	27, // 34: bank.identity.v1.PrincipalService.ResolvePrincipal:output_type -> bank.identity.v1.ResolvePrincipalResponse
-	26, // [26:35] is the sub-list for method output_type
-	17, // [17:26] is the sub-list for method input_type
+	11, // 18: bank.identity.v1.OnboardingService.VerifyRegistrationEmail:input_type -> bank.identity.v1.VerifyRegistrationEmailRequest
+	13, // 19: bank.identity.v1.OnboardingService.ConfirmRegistrationKyc:input_type -> bank.identity.v1.ConfirmRegistrationKycRequest
+	4,  // 20: bank.identity.v1.OnboardingService.ActivateRegistration:input_type -> bank.identity.v1.ActivateRegistrationRequest
+	17, // 21: bank.identity.v1.OidcAuthService.StartOidcLogin:input_type -> bank.identity.v1.StartOidcLoginRequest
+	19, // 22: bank.identity.v1.OidcAuthService.CompleteOidcLogin:input_type -> bank.identity.v1.CompleteOidcLoginRequest
+	22, // 23: bank.identity.v1.OidcAuthService.RefreshSession:input_type -> bank.identity.v1.RefreshSessionRequest
+	24, // 24: bank.identity.v1.OidcAuthService.LogoutSession:input_type -> bank.identity.v1.LogoutSessionRequest
+	26, // 25: bank.identity.v1.OidcAuthService.GetSessionInfo:input_type -> bank.identity.v1.GetSessionInfoRequest
+	28, // 26: bank.identity.v1.PrincipalService.ResolvePrincipal:input_type -> bank.identity.v1.ResolvePrincipalRequest
+	8,  // 27: bank.identity.v1.OnboardingService.StartRegistration:output_type -> bank.identity.v1.StartRegistrationResponse
+	12, // 28: bank.identity.v1.OnboardingService.VerifyRegistrationEmail:output_type -> bank.identity.v1.VerifyRegistrationEmailResponse
+	15, // 29: bank.identity.v1.OnboardingService.ConfirmRegistrationKyc:output_type -> bank.identity.v1.ConfirmRegistrationKycResponse
+	6,  // 30: bank.identity.v1.OnboardingService.ActivateRegistration:output_type -> bank.identity.v1.ActivateRegistrationResponse
+	18, // 31: bank.identity.v1.OidcAuthService.StartOidcLogin:output_type -> bank.identity.v1.StartOidcLoginResponse
+	20, // 32: bank.identity.v1.OidcAuthService.CompleteOidcLogin:output_type -> bank.identity.v1.CompleteOidcLoginResponse
+	23, // 33: bank.identity.v1.OidcAuthService.RefreshSession:output_type -> bank.identity.v1.RefreshSessionResponse
+	25, // 34: bank.identity.v1.OidcAuthService.LogoutSession:output_type -> bank.identity.v1.LogoutSessionResponse
+	27, // 35: bank.identity.v1.OidcAuthService.GetSessionInfo:output_type -> bank.identity.v1.GetSessionInfoResponse
+	29, // 36: bank.identity.v1.PrincipalService.ResolvePrincipal:output_type -> bank.identity.v1.ResolvePrincipalResponse
+	27, // [27:37] is the sub-list for method output_type
+	17, // [17:27] is the sub-list for method input_type
 	17, // [17:17] is the sub-list for extension type_name
 	17, // [17:17] is the sub-list for extension extendee
 	0,  // [0:17] is the sub-list for field type_name
@@ -2339,7 +2469,7 @@ func file_bank_identity_v1_identity_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_bank_identity_v1_identity_proto_rawDesc), len(file_bank_identity_v1_identity_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   24,
+			NumMessages:   26,
 			NumExtensions: 0,
 			NumServices:   3,
 		},
