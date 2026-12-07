@@ -19,10 +19,11 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	OnboardingService_StartRegistration_FullMethodName       = "/bank.identity.v1.OnboardingService/StartRegistration"
-	OnboardingService_VerifyRegistrationEmail_FullMethodName = "/bank.identity.v1.OnboardingService/VerifyRegistrationEmail"
-	OnboardingService_ConfirmRegistrationKyc_FullMethodName  = "/bank.identity.v1.OnboardingService/ConfirmRegistrationKyc"
-	OnboardingService_ActivateRegistration_FullMethodName    = "/bank.identity.v1.OnboardingService/ActivateRegistration"
+	OnboardingService_StartRegistration_FullMethodName        = "/bank.identity.v1.OnboardingService/StartRegistration"
+	OnboardingService_VerifyRegistrationEmail_FullMethodName  = "/bank.identity.v1.OnboardingService/VerifyRegistrationEmail"
+	OnboardingService_ConfirmRegistrationKyc_FullMethodName   = "/bank.identity.v1.OnboardingService/ConfirmRegistrationKyc"
+	OnboardingService_LinkRegistrationIdentity_FullMethodName = "/bank.identity.v1.OnboardingService/LinkRegistrationIdentity"
+	OnboardingService_ActivateRegistration_FullMethodName     = "/bank.identity.v1.OnboardingService/ActivateRegistration"
 )
 
 // OnboardingServiceClient is the client API for OnboardingService service.
@@ -34,6 +35,7 @@ type OnboardingServiceClient interface {
 	VerifyRegistrationEmail(ctx context.Context, in *VerifyRegistrationEmailRequest, opts ...grpc.CallOption) (*VerifyRegistrationEmailResponse, error)
 	// Confirm uploaded KYC objects — v1
 	ConfirmRegistrationKyc(ctx context.Context, in *ConfirmRegistrationKycRequest, opts ...grpc.CallOption) (*ConfirmRegistrationKycResponse, error)
+	LinkRegistrationIdentity(ctx context.Context, in *LinkRegistrationIdentityRequest, opts ...grpc.CallOption) (*LinkRegistrationIdentityResponse, error)
 	// NEW: Paso D — Activación (orquesta Accounts + Ledger)
 	ActivateRegistration(ctx context.Context, in *ActivateRegistrationRequest, opts ...grpc.CallOption) (*ActivateRegistrationResponse, error)
 }
@@ -76,6 +78,16 @@ func (c *onboardingServiceClient) ConfirmRegistrationKyc(ctx context.Context, in
 	return out, nil
 }
 
+func (c *onboardingServiceClient) LinkRegistrationIdentity(ctx context.Context, in *LinkRegistrationIdentityRequest, opts ...grpc.CallOption) (*LinkRegistrationIdentityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LinkRegistrationIdentityResponse)
+	err := c.cc.Invoke(ctx, OnboardingService_LinkRegistrationIdentity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *onboardingServiceClient) ActivateRegistration(ctx context.Context, in *ActivateRegistrationRequest, opts ...grpc.CallOption) (*ActivateRegistrationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ActivateRegistrationResponse)
@@ -95,6 +107,7 @@ type OnboardingServiceServer interface {
 	VerifyRegistrationEmail(context.Context, *VerifyRegistrationEmailRequest) (*VerifyRegistrationEmailResponse, error)
 	// Confirm uploaded KYC objects — v1
 	ConfirmRegistrationKyc(context.Context, *ConfirmRegistrationKycRequest) (*ConfirmRegistrationKycResponse, error)
+	LinkRegistrationIdentity(context.Context, *LinkRegistrationIdentityRequest) (*LinkRegistrationIdentityResponse, error)
 	// NEW: Paso D — Activación (orquesta Accounts + Ledger)
 	ActivateRegistration(context.Context, *ActivateRegistrationRequest) (*ActivateRegistrationResponse, error)
 	mustEmbedUnimplementedOnboardingServiceServer()
@@ -115,6 +128,9 @@ func (UnimplementedOnboardingServiceServer) VerifyRegistrationEmail(context.Cont
 }
 func (UnimplementedOnboardingServiceServer) ConfirmRegistrationKyc(context.Context, *ConfirmRegistrationKycRequest) (*ConfirmRegistrationKycResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ConfirmRegistrationKyc not implemented")
+}
+func (UnimplementedOnboardingServiceServer) LinkRegistrationIdentity(context.Context, *LinkRegistrationIdentityRequest) (*LinkRegistrationIdentityResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method LinkRegistrationIdentity not implemented")
 }
 func (UnimplementedOnboardingServiceServer) ActivateRegistration(context.Context, *ActivateRegistrationRequest) (*ActivateRegistrationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ActivateRegistration not implemented")
@@ -194,6 +210,24 @@ func _OnboardingService_ConfirmRegistrationKyc_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _OnboardingService_LinkRegistrationIdentity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LinkRegistrationIdentityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OnboardingServiceServer).LinkRegistrationIdentity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OnboardingService_LinkRegistrationIdentity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OnboardingServiceServer).LinkRegistrationIdentity(ctx, req.(*LinkRegistrationIdentityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _OnboardingService_ActivateRegistration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ActivateRegistrationRequest)
 	if err := dec(in); err != nil {
@@ -230,6 +264,10 @@ var OnboardingService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ConfirmRegistrationKyc",
 			Handler:    _OnboardingService_ConfirmRegistrationKyc_Handler,
+		},
+		{
+			MethodName: "LinkRegistrationIdentity",
+			Handler:    _OnboardingService_LinkRegistrationIdentity_Handler,
 		},
 		{
 			MethodName: "ActivateRegistration",

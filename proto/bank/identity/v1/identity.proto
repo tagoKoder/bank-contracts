@@ -21,6 +21,9 @@ service OnboardingService {
 
   // Confirm uploaded KYC objects — v1
   rpc ConfirmRegistrationKyc(ConfirmRegistrationKycRequest) returns (ConfirmRegistrationKycResponse);
+
+  rpc LinkRegistrationIdentity(LinkRegistrationIdentityRequest) returns (LinkRegistrationIdentityResponse);
+
   // NEW: Paso D — Activación (orquesta Accounts + Ledger)
   rpc ActivateRegistration(ActivateRegistrationRequest) returns (ActivateRegistrationResponse);
 }
@@ -337,4 +340,14 @@ message ResolvePrincipalResponse {
   string customer_id = 3; // uuid string (si existe link)
   repeated string roles = 4; // cognito:groups o roles internas
   string user_status = 5; // ACTIVE|LOCKED|DISABLED (si lo tienes)
+}
+
+message LinkRegistrationIdentityRequest {
+  string registration_id = 1;
+  string registration_token = 2;
+}
+
+message LinkRegistrationIdentityResponse {
+  string registration_id = 1;
+  bool linked = 2;
 }
