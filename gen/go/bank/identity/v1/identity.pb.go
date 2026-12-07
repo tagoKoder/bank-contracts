@@ -2155,6 +2155,110 @@ func (x *ResolvePrincipalResponse) GetUserStatus() string {
 	return ""
 }
 
+type LinkRegistrationIdentityRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	RegistrationId    string                 `protobuf:"bytes,1,opt,name=registration_id,json=registrationId,proto3" json:"registration_id,omitempty"`
+	RegistrationToken string                 `protobuf:"bytes,2,opt,name=registration_token,json=registrationToken,proto3" json:"registration_token,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *LinkRegistrationIdentityRequest) Reset() {
+	*x = LinkRegistrationIdentityRequest{}
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LinkRegistrationIdentityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LinkRegistrationIdentityRequest) ProtoMessage() {}
+
+func (x *LinkRegistrationIdentityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LinkRegistrationIdentityRequest.ProtoReflect.Descriptor instead.
+func (*LinkRegistrationIdentityRequest) Descriptor() ([]byte, []int) {
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *LinkRegistrationIdentityRequest) GetRegistrationId() string {
+	if x != nil {
+		return x.RegistrationId
+	}
+	return ""
+}
+
+func (x *LinkRegistrationIdentityRequest) GetRegistrationToken() string {
+	if x != nil {
+		return x.RegistrationToken
+	}
+	return ""
+}
+
+type LinkRegistrationIdentityResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	RegistrationId string                 `protobuf:"bytes,1,opt,name=registration_id,json=registrationId,proto3" json:"registration_id,omitempty"`
+	Linked         bool                   `protobuf:"varint,2,opt,name=linked,proto3" json:"linked,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *LinkRegistrationIdentityResponse) Reset() {
+	*x = LinkRegistrationIdentityResponse{}
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LinkRegistrationIdentityResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LinkRegistrationIdentityResponse) ProtoMessage() {}
+
+func (x *LinkRegistrationIdentityResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_bank_identity_v1_identity_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LinkRegistrationIdentityResponse.ProtoReflect.Descriptor instead.
+func (*LinkRegistrationIdentityResponse) Descriptor() ([]byte, []int) {
+	return file_bank_identity_v1_identity_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *LinkRegistrationIdentityResponse) GetRegistrationId() string {
+	if x != nil {
+		return x.RegistrationId
+	}
+	return ""
+}
+
+func (x *LinkRegistrationIdentityResponse) GetLinked() bool {
+	if x != nil {
+		return x.Linked
+	}
+	return false
+}
+
 var File_bank_identity_v1_identity_proto protoreflect.FileDescriptor
 
 const file_bank_identity_v1_identity_proto_rawDesc = "" +
@@ -2326,7 +2430,13 @@ const file_bank_identity_v1_identity_proto_rawDesc = "" +
 	"customerId\x12\x14\n" +
 	"\x05roles\x18\x04 \x03(\tR\x05roles\x12\x1f\n" +
 	"\vuser_status\x18\x05 \x01(\tR\n" +
-	"userStatus*\xcc\x01\n" +
+	"userStatus\"y\n" +
+	"\x1fLinkRegistrationIdentityRequest\x12'\n" +
+	"\x0fregistration_id\x18\x01 \x01(\tR\x0eregistrationId\x12-\n" +
+	"\x12registration_token\x18\x02 \x01(\tR\x11registrationToken\"c\n" +
+	" LinkRegistrationIdentityResponse\x12'\n" +
+	"\x0fregistration_id\x18\x01 \x01(\tR\x0eregistrationId\x12\x16\n" +
+	"\x06linked\x18\x02 \x01(\bR\x06linked*\xcc\x01\n" +
 	"\x0eOccupationType\x12\x1f\n" +
 	"\x1bOCCUPATION_TYPE_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17OCCUPATION_TYPE_STUDENT\x10\x01\x12\x1c\n" +
@@ -2350,11 +2460,12 @@ const file_bank_identity_v1_identity_proto_rawDesc = "" +
 	"\x1cREGISTRATION_STATE_CONSENTED\x10\x03\x12 \n" +
 	"\x1cREGISTRATION_STATE_ACTIVATED\x10\x04\x12\x1f\n" +
 	"\x1bREGISTRATION_STATE_REJECTED\x10\x05\x12$\n" +
-	" REGISTRATION_STATE_KYC_CONFIRMED\x10\x062\xf5\x03\n" +
+	" REGISTRATION_STATE_KYC_CONFIRMED\x10\x062\xf9\x04\n" +
 	"\x11OnboardingService\x12l\n" +
 	"\x11StartRegistration\x12*.bank.identity.v1.StartRegistrationRequest\x1a+.bank.identity.v1.StartRegistrationResponse\x12~\n" +
 	"\x17VerifyRegistrationEmail\x120.bank.identity.v1.VerifyRegistrationEmailRequest\x1a1.bank.identity.v1.VerifyRegistrationEmailResponse\x12{\n" +
-	"\x16ConfirmRegistrationKyc\x12/.bank.identity.v1.ConfirmRegistrationKycRequest\x1a0.bank.identity.v1.ConfirmRegistrationKycResponse\x12u\n" +
+	"\x16ConfirmRegistrationKyc\x12/.bank.identity.v1.ConfirmRegistrationKycRequest\x1a0.bank.identity.v1.ConfirmRegistrationKycResponse\x12\x81\x01\n" +
+	"\x18LinkRegistrationIdentity\x121.bank.identity.v1.LinkRegistrationIdentityRequest\x1a2.bank.identity.v1.LinkRegistrationIdentityResponse\x12u\n" +
 	"\x14ActivateRegistration\x12-.bank.identity.v1.ActivateRegistrationRequest\x1a..bank.identity.v1.ActivateRegistrationResponse2\x90\x04\n" +
 	"\x0fOidcAuthService\x12c\n" +
 	"\x0eStartOidcLogin\x12'.bank.identity.v1.StartOidcLoginRequest\x1a(.bank.identity.v1.StartOidcLoginResponse\x12l\n" +
@@ -2379,46 +2490,48 @@ func file_bank_identity_v1_identity_proto_rawDescGZIP() []byte {
 }
 
 var file_bank_identity_v1_identity_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_bank_identity_v1_identity_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
+var file_bank_identity_v1_identity_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
 var file_bank_identity_v1_identity_proto_goTypes = []any{
-	(OccupationType)(0),                     // 0: bank.identity.v1.OccupationType
-	(KycDocType)(0),                         // 1: bank.identity.v1.KycDocType
-	(KycUploadStatus)(0),                    // 2: bank.identity.v1.KycUploadStatus
-	(RegistrationState)(0),                  // 3: bank.identity.v1.RegistrationState
-	(*ActivateRegistrationRequest)(nil),     // 4: bank.identity.v1.ActivateRegistrationRequest
-	(*ActivatedAccount)(nil),                // 5: bank.identity.v1.ActivatedAccount
-	(*ActivateRegistrationResponse)(nil),    // 6: bank.identity.v1.ActivateRegistrationResponse
-	(*StartRegistrationRequest)(nil),        // 7: bank.identity.v1.StartRegistrationRequest
-	(*StartRegistrationResponse)(nil),       // 8: bank.identity.v1.StartRegistrationResponse
-	(*PresignedUpload)(nil),                 // 9: bank.identity.v1.PresignedUpload
-	(*Header)(nil),                          // 10: bank.identity.v1.Header
-	(*VerifyRegistrationEmailRequest)(nil),  // 11: bank.identity.v1.VerifyRegistrationEmailRequest
-	(*VerifyRegistrationEmailResponse)(nil), // 12: bank.identity.v1.VerifyRegistrationEmailResponse
-	(*ConfirmRegistrationKycRequest)(nil),   // 13: bank.identity.v1.ConfirmRegistrationKycRequest
-	(*UploadedObject)(nil),                  // 14: bank.identity.v1.UploadedObject
-	(*ConfirmRegistrationKycResponse)(nil),  // 15: bank.identity.v1.ConfirmRegistrationKycResponse
-	(*KycObjectStatus)(nil),                 // 16: bank.identity.v1.KycObjectStatus
-	(*StartOidcLoginRequest)(nil),           // 17: bank.identity.v1.StartOidcLoginRequest
-	(*StartOidcLoginResponse)(nil),          // 18: bank.identity.v1.StartOidcLoginResponse
-	(*CompleteOidcLoginRequest)(nil),        // 19: bank.identity.v1.CompleteOidcLoginRequest
-	(*CompleteOidcLoginResponse)(nil),       // 20: bank.identity.v1.CompleteOidcLoginResponse
-	(*OidcUser)(nil),                        // 21: bank.identity.v1.OidcUser
-	(*RefreshSessionRequest)(nil),           // 22: bank.identity.v1.RefreshSessionRequest
-	(*RefreshSessionResponse)(nil),          // 23: bank.identity.v1.RefreshSessionResponse
-	(*LogoutSessionRequest)(nil),            // 24: bank.identity.v1.LogoutSessionRequest
-	(*LogoutSessionResponse)(nil),           // 25: bank.identity.v1.LogoutSessionResponse
-	(*GetSessionInfoRequest)(nil),           // 26: bank.identity.v1.GetSessionInfoRequest
-	(*GetSessionInfoResponse)(nil),          // 27: bank.identity.v1.GetSessionInfoResponse
-	(*ResolvePrincipalRequest)(nil),         // 28: bank.identity.v1.ResolvePrincipalRequest
-	(*ResolvePrincipalResponse)(nil),        // 29: bank.identity.v1.ResolvePrincipalResponse
-	(*timestamppb.Timestamp)(nil),           // 30: google.protobuf.Timestamp
+	(OccupationType)(0),                      // 0: bank.identity.v1.OccupationType
+	(KycDocType)(0),                          // 1: bank.identity.v1.KycDocType
+	(KycUploadStatus)(0),                     // 2: bank.identity.v1.KycUploadStatus
+	(RegistrationState)(0),                   // 3: bank.identity.v1.RegistrationState
+	(*ActivateRegistrationRequest)(nil),      // 4: bank.identity.v1.ActivateRegistrationRequest
+	(*ActivatedAccount)(nil),                 // 5: bank.identity.v1.ActivatedAccount
+	(*ActivateRegistrationResponse)(nil),     // 6: bank.identity.v1.ActivateRegistrationResponse
+	(*StartRegistrationRequest)(nil),         // 7: bank.identity.v1.StartRegistrationRequest
+	(*StartRegistrationResponse)(nil),        // 8: bank.identity.v1.StartRegistrationResponse
+	(*PresignedUpload)(nil),                  // 9: bank.identity.v1.PresignedUpload
+	(*Header)(nil),                           // 10: bank.identity.v1.Header
+	(*VerifyRegistrationEmailRequest)(nil),   // 11: bank.identity.v1.VerifyRegistrationEmailRequest
+	(*VerifyRegistrationEmailResponse)(nil),  // 12: bank.identity.v1.VerifyRegistrationEmailResponse
+	(*ConfirmRegistrationKycRequest)(nil),    // 13: bank.identity.v1.ConfirmRegistrationKycRequest
+	(*UploadedObject)(nil),                   // 14: bank.identity.v1.UploadedObject
+	(*ConfirmRegistrationKycResponse)(nil),   // 15: bank.identity.v1.ConfirmRegistrationKycResponse
+	(*KycObjectStatus)(nil),                  // 16: bank.identity.v1.KycObjectStatus
+	(*StartOidcLoginRequest)(nil),            // 17: bank.identity.v1.StartOidcLoginRequest
+	(*StartOidcLoginResponse)(nil),           // 18: bank.identity.v1.StartOidcLoginResponse
+	(*CompleteOidcLoginRequest)(nil),         // 19: bank.identity.v1.CompleteOidcLoginRequest
+	(*CompleteOidcLoginResponse)(nil),        // 20: bank.identity.v1.CompleteOidcLoginResponse
+	(*OidcUser)(nil),                         // 21: bank.identity.v1.OidcUser
+	(*RefreshSessionRequest)(nil),            // 22: bank.identity.v1.RefreshSessionRequest
+	(*RefreshSessionResponse)(nil),           // 23: bank.identity.v1.RefreshSessionResponse
+	(*LogoutSessionRequest)(nil),             // 24: bank.identity.v1.LogoutSessionRequest
+	(*LogoutSessionResponse)(nil),            // 25: bank.identity.v1.LogoutSessionResponse
+	(*GetSessionInfoRequest)(nil),            // 26: bank.identity.v1.GetSessionInfoRequest
+	(*GetSessionInfoResponse)(nil),           // 27: bank.identity.v1.GetSessionInfoResponse
+	(*ResolvePrincipalRequest)(nil),          // 28: bank.identity.v1.ResolvePrincipalRequest
+	(*ResolvePrincipalResponse)(nil),         // 29: bank.identity.v1.ResolvePrincipalResponse
+	(*LinkRegistrationIdentityRequest)(nil),  // 30: bank.identity.v1.LinkRegistrationIdentityRequest
+	(*LinkRegistrationIdentityResponse)(nil), // 31: bank.identity.v1.LinkRegistrationIdentityResponse
+	(*timestamppb.Timestamp)(nil),            // 32: google.protobuf.Timestamp
 }
 var file_bank_identity_v1_identity_proto_depIdxs = []int32{
 	3,  // 0: bank.identity.v1.ActivateRegistrationResponse.state:type_name -> bank.identity.v1.RegistrationState
 	5,  // 1: bank.identity.v1.ActivateRegistrationResponse.accounts:type_name -> bank.identity.v1.ActivatedAccount
 	0,  // 2: bank.identity.v1.StartRegistrationRequest.occupation_type:type_name -> bank.identity.v1.OccupationType
 	3,  // 3: bank.identity.v1.StartRegistrationResponse.state:type_name -> bank.identity.v1.RegistrationState
-	30, // 4: bank.identity.v1.StartRegistrationResponse.created_at:type_name -> google.protobuf.Timestamp
+	32, // 4: bank.identity.v1.StartRegistrationResponse.created_at:type_name -> google.protobuf.Timestamp
 	9,  // 5: bank.identity.v1.StartRegistrationResponse.uploads:type_name -> bank.identity.v1.PresignedUpload
 	1,  // 6: bank.identity.v1.PresignedUpload.doc_type:type_name -> bank.identity.v1.KycDocType
 	10, // 7: bank.identity.v1.PresignedUpload.headers:type_name -> bank.identity.v1.Header
@@ -2426,7 +2539,7 @@ var file_bank_identity_v1_identity_proto_depIdxs = []int32{
 	1,  // 9: bank.identity.v1.UploadedObject.doc_type:type_name -> bank.identity.v1.KycDocType
 	3,  // 10: bank.identity.v1.ConfirmRegistrationKycResponse.state:type_name -> bank.identity.v1.RegistrationState
 	16, // 11: bank.identity.v1.ConfirmRegistrationKycResponse.statuses:type_name -> bank.identity.v1.KycObjectStatus
-	30, // 12: bank.identity.v1.ConfirmRegistrationKycResponse.confirmed_at:type_name -> google.protobuf.Timestamp
+	32, // 12: bank.identity.v1.ConfirmRegistrationKycResponse.confirmed_at:type_name -> google.protobuf.Timestamp
 	1,  // 13: bank.identity.v1.KycObjectStatus.doc_type:type_name -> bank.identity.v1.KycDocType
 	2,  // 14: bank.identity.v1.KycObjectStatus.status:type_name -> bank.identity.v1.KycUploadStatus
 	21, // 15: bank.identity.v1.CompleteOidcLoginResponse.user:type_name -> bank.identity.v1.OidcUser
@@ -2434,25 +2547,27 @@ var file_bank_identity_v1_identity_proto_depIdxs = []int32{
 	7,  // 17: bank.identity.v1.OnboardingService.StartRegistration:input_type -> bank.identity.v1.StartRegistrationRequest
 	11, // 18: bank.identity.v1.OnboardingService.VerifyRegistrationEmail:input_type -> bank.identity.v1.VerifyRegistrationEmailRequest
 	13, // 19: bank.identity.v1.OnboardingService.ConfirmRegistrationKyc:input_type -> bank.identity.v1.ConfirmRegistrationKycRequest
-	4,  // 20: bank.identity.v1.OnboardingService.ActivateRegistration:input_type -> bank.identity.v1.ActivateRegistrationRequest
-	17, // 21: bank.identity.v1.OidcAuthService.StartOidcLogin:input_type -> bank.identity.v1.StartOidcLoginRequest
-	19, // 22: bank.identity.v1.OidcAuthService.CompleteOidcLogin:input_type -> bank.identity.v1.CompleteOidcLoginRequest
-	22, // 23: bank.identity.v1.OidcAuthService.RefreshSession:input_type -> bank.identity.v1.RefreshSessionRequest
-	24, // 24: bank.identity.v1.OidcAuthService.LogoutSession:input_type -> bank.identity.v1.LogoutSessionRequest
-	26, // 25: bank.identity.v1.OidcAuthService.GetSessionInfo:input_type -> bank.identity.v1.GetSessionInfoRequest
-	28, // 26: bank.identity.v1.PrincipalService.ResolvePrincipal:input_type -> bank.identity.v1.ResolvePrincipalRequest
-	8,  // 27: bank.identity.v1.OnboardingService.StartRegistration:output_type -> bank.identity.v1.StartRegistrationResponse
-	12, // 28: bank.identity.v1.OnboardingService.VerifyRegistrationEmail:output_type -> bank.identity.v1.VerifyRegistrationEmailResponse
-	15, // 29: bank.identity.v1.OnboardingService.ConfirmRegistrationKyc:output_type -> bank.identity.v1.ConfirmRegistrationKycResponse
-	6,  // 30: bank.identity.v1.OnboardingService.ActivateRegistration:output_type -> bank.identity.v1.ActivateRegistrationResponse
-	18, // 31: bank.identity.v1.OidcAuthService.StartOidcLogin:output_type -> bank.identity.v1.StartOidcLoginResponse
-	20, // 32: bank.identity.v1.OidcAuthService.CompleteOidcLogin:output_type -> bank.identity.v1.CompleteOidcLoginResponse
-	23, // 33: bank.identity.v1.OidcAuthService.RefreshSession:output_type -> bank.identity.v1.RefreshSessionResponse
-	25, // 34: bank.identity.v1.OidcAuthService.LogoutSession:output_type -> bank.identity.v1.LogoutSessionResponse
-	27, // 35: bank.identity.v1.OidcAuthService.GetSessionInfo:output_type -> bank.identity.v1.GetSessionInfoResponse
-	29, // 36: bank.identity.v1.PrincipalService.ResolvePrincipal:output_type -> bank.identity.v1.ResolvePrincipalResponse
-	27, // [27:37] is the sub-list for method output_type
-	17, // [17:27] is the sub-list for method input_type
+	30, // 20: bank.identity.v1.OnboardingService.LinkRegistrationIdentity:input_type -> bank.identity.v1.LinkRegistrationIdentityRequest
+	4,  // 21: bank.identity.v1.OnboardingService.ActivateRegistration:input_type -> bank.identity.v1.ActivateRegistrationRequest
+	17, // 22: bank.identity.v1.OidcAuthService.StartOidcLogin:input_type -> bank.identity.v1.StartOidcLoginRequest
+	19, // 23: bank.identity.v1.OidcAuthService.CompleteOidcLogin:input_type -> bank.identity.v1.CompleteOidcLoginRequest
+	22, // 24: bank.identity.v1.OidcAuthService.RefreshSession:input_type -> bank.identity.v1.RefreshSessionRequest
+	24, // 25: bank.identity.v1.OidcAuthService.LogoutSession:input_type -> bank.identity.v1.LogoutSessionRequest
+	26, // 26: bank.identity.v1.OidcAuthService.GetSessionInfo:input_type -> bank.identity.v1.GetSessionInfoRequest
+	28, // 27: bank.identity.v1.PrincipalService.ResolvePrincipal:input_type -> bank.identity.v1.ResolvePrincipalRequest
+	8,  // 28: bank.identity.v1.OnboardingService.StartRegistration:output_type -> bank.identity.v1.StartRegistrationResponse
+	12, // 29: bank.identity.v1.OnboardingService.VerifyRegistrationEmail:output_type -> bank.identity.v1.VerifyRegistrationEmailResponse
+	15, // 30: bank.identity.v1.OnboardingService.ConfirmRegistrationKyc:output_type -> bank.identity.v1.ConfirmRegistrationKycResponse
+	31, // 31: bank.identity.v1.OnboardingService.LinkRegistrationIdentity:output_type -> bank.identity.v1.LinkRegistrationIdentityResponse
+	6,  // 32: bank.identity.v1.OnboardingService.ActivateRegistration:output_type -> bank.identity.v1.ActivateRegistrationResponse
+	18, // 33: bank.identity.v1.OidcAuthService.StartOidcLogin:output_type -> bank.identity.v1.StartOidcLoginResponse
+	20, // 34: bank.identity.v1.OidcAuthService.CompleteOidcLogin:output_type -> bank.identity.v1.CompleteOidcLoginResponse
+	23, // 35: bank.identity.v1.OidcAuthService.RefreshSession:output_type -> bank.identity.v1.RefreshSessionResponse
+	25, // 36: bank.identity.v1.OidcAuthService.LogoutSession:output_type -> bank.identity.v1.LogoutSessionResponse
+	27, // 37: bank.identity.v1.OidcAuthService.GetSessionInfo:output_type -> bank.identity.v1.GetSessionInfoResponse
+	29, // 38: bank.identity.v1.PrincipalService.ResolvePrincipal:output_type -> bank.identity.v1.ResolvePrincipalResponse
+	28, // [28:39] is the sub-list for method output_type
+	17, // [17:28] is the sub-list for method input_type
 	17, // [17:17] is the sub-list for extension type_name
 	17, // [17:17] is the sub-list for extension extendee
 	0,  // [0:17] is the sub-list for field type_name
@@ -2469,7 +2584,7 @@ func file_bank_identity_v1_identity_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_bank_identity_v1_identity_proto_rawDesc), len(file_bank_identity_v1_identity_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   26,
+			NumMessages:   28,
 			NumExtensions: 0,
 			NumServices:   3,
 		},
