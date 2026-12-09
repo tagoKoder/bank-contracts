@@ -430,6 +430,7 @@ const (
 	InternalAccountsService_ReserveHold_FullMethodName                 = "/bank.accounts.v1.InternalAccountsService/ReserveHold"
 	InternalAccountsService_ReleaseHold_FullMethodName                 = "/bank.accounts.v1.InternalAccountsService/ReleaseHold"
 	InternalAccountsService_BatchGetAccountSummaries_FullMethodName    = "/bank.accounts.v1.InternalAccountsService/BatchGetAccountSummaries"
+	InternalAccountsService_ResolveAccountOwnership_FullMethodName     = "/bank.accounts.v1.InternalAccountsService/ResolveAccountOwnership"
 )
 
 // InternalAccountsServiceClient is the client API for InternalAccountsService service.
@@ -447,6 +448,7 @@ type InternalAccountsServiceClient interface {
 	// POST /internal/accounts/{id}/hold/release
 	ReleaseHold(ctx context.Context, in *ReleaseHoldRequest, opts ...grpc.CallOption) (*ReleaseHoldResponse, error)
 	BatchGetAccountSummaries(ctx context.Context, in *BatchGetAccountSummariesRequest, opts ...grpc.CallOption) (*BatchGetAccountSummariesResponse, error)
+	ResolveAccountOwnership(ctx context.Context, in *ResolveAccountOwnershipRequest, opts ...grpc.CallOption) (*ResolveAccountOwnershipResponse, error)
 }
 
 type internalAccountsServiceClient struct {
@@ -507,6 +509,16 @@ func (c *internalAccountsServiceClient) BatchGetAccountSummaries(ctx context.Con
 	return out, nil
 }
 
+func (c *internalAccountsServiceClient) ResolveAccountOwnership(ctx context.Context, in *ResolveAccountOwnershipRequest, opts ...grpc.CallOption) (*ResolveAccountOwnershipResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResolveAccountOwnershipResponse)
+	err := c.cc.Invoke(ctx, InternalAccountsService_ResolveAccountOwnership_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // InternalAccountsServiceServer is the server API for InternalAccountsService service.
 // All implementations must embed UnimplementedInternalAccountsServiceServer
 // for forward compatibility.
@@ -522,6 +534,7 @@ type InternalAccountsServiceServer interface {
 	// POST /internal/accounts/{id}/hold/release
 	ReleaseHold(context.Context, *ReleaseHoldRequest) (*ReleaseHoldResponse, error)
 	BatchGetAccountSummaries(context.Context, *BatchGetAccountSummariesRequest) (*BatchGetAccountSummariesResponse, error)
+	ResolveAccountOwnership(context.Context, *ResolveAccountOwnershipRequest) (*ResolveAccountOwnershipResponse, error)
 	mustEmbedUnimplementedInternalAccountsServiceServer()
 }
 
@@ -546,6 +559,9 @@ func (UnimplementedInternalAccountsServiceServer) ReleaseHold(context.Context, *
 }
 func (UnimplementedInternalAccountsServiceServer) BatchGetAccountSummaries(context.Context, *BatchGetAccountSummariesRequest) (*BatchGetAccountSummariesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method BatchGetAccountSummaries not implemented")
+}
+func (UnimplementedInternalAccountsServiceServer) ResolveAccountOwnership(context.Context, *ResolveAccountOwnershipRequest) (*ResolveAccountOwnershipResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveAccountOwnership not implemented")
 }
 func (UnimplementedInternalAccountsServiceServer) mustEmbedUnimplementedInternalAccountsServiceServer() {
 }
@@ -659,6 +675,24 @@ func _InternalAccountsService_BatchGetAccountSummaries_Handler(srv interface{}, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _InternalAccountsService_ResolveAccountOwnership_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveAccountOwnershipRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InternalAccountsServiceServer).ResolveAccountOwnership(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: InternalAccountsService_ResolveAccountOwnership_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InternalAccountsServiceServer).ResolveAccountOwnership(ctx, req.(*ResolveAccountOwnershipRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // InternalAccountsService_ServiceDesc is the grpc.ServiceDesc for InternalAccountsService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -685,6 +719,10 @@ var InternalAccountsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BatchGetAccountSummaries",
 			Handler:    _InternalAccountsService_BatchGetAccountSummaries_Handler,
+		},
+		{
+			MethodName: "ResolveAccountOwnership",
+			Handler:    _InternalAccountsService_ResolveAccountOwnership_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

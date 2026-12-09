@@ -2465,6 +2465,110 @@ func (x *OpenAccountWithOpeningBonusResponse) GetStatus() string {
 	return ""
 }
 
+type ResolveAccountOwnershipRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResolveAccountOwnershipRequest) Reset() {
+	*x = ResolveAccountOwnershipRequest{}
+	mi := &file_bank_accounts_v1_accounts_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolveAccountOwnershipRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolveAccountOwnershipRequest) ProtoMessage() {}
+
+func (x *ResolveAccountOwnershipRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_bank_accounts_v1_accounts_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolveAccountOwnershipRequest.ProtoReflect.Descriptor instead.
+func (*ResolveAccountOwnershipRequest) Descriptor() ([]byte, []int) {
+	return file_bank_accounts_v1_accounts_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *ResolveAccountOwnershipRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+type ResolveAccountOwnershipResponse struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	AccountId       string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	OwnerCustomerId string                 `protobuf:"bytes,2,opt,name=owner_customer_id,json=ownerCustomerId,proto3" json:"owner_customer_id,omitempty"`
+	AccountStatus   string                 `protobuf:"bytes,3,opt,name=account_status,json=accountStatus,proto3" json:"account_status,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ResolveAccountOwnershipResponse) Reset() {
+	*x = ResolveAccountOwnershipResponse{}
+	mi := &file_bank_accounts_v1_accounts_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolveAccountOwnershipResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolveAccountOwnershipResponse) ProtoMessage() {}
+
+func (x *ResolveAccountOwnershipResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_bank_accounts_v1_accounts_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolveAccountOwnershipResponse.ProtoReflect.Descriptor instead.
+func (*ResolveAccountOwnershipResponse) Descriptor() ([]byte, []int) {
+	return file_bank_accounts_v1_accounts_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *ResolveAccountOwnershipResponse) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *ResolveAccountOwnershipResponse) GetOwnerCustomerId() string {
+	if x != nil {
+		return x.OwnerCustomerId
+	}
+	return ""
+}
+
+func (x *ResolveAccountOwnershipResponse) GetAccountStatus() string {
+	if x != nil {
+		return x.AccountStatus
+	}
+	return ""
+}
+
 var File_bank_accounts_v1_accounts_proto protoreflect.FileDescriptor
 
 const file_bank_accounts_v1_accounts_proto_rawDesc = "" +
@@ -2639,7 +2743,15 @@ const file_bank_accounts_v1_accounts_proto_rawDesc = "" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12%\n" +
 	"\x0eaccount_number\x18\x02 \x01(\tR\raccountNumber\x12(\n" +
 	"\x10bonus_journal_id\x18\x03 \x01(\tR\x0ebonusJournalId\x12\x16\n" +
-	"\x06status\x18\x04 \x01(\tR\x06status*q\n" +
+	"\x06status\x18\x04 \x01(\tR\x06status\"?\n" +
+	"\x1eResolveAccountOwnershipRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\"\x93\x01\n" +
+	"\x1fResolveAccountOwnershipResponse\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12*\n" +
+	"\x11owner_customer_id\x18\x02 \x01(\tR\x0fownerCustomerId\x12%\n" +
+	"\x0eaccount_status\x18\x03 \x01(\tR\raccountStatus*q\n" +
 	"\vRiskSegment\x12\x1c\n" +
 	"\x18RISK_SEGMENT_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10RISK_SEGMENT_LOW\x10\x01\x12\x17\n" +
@@ -2666,13 +2778,14 @@ const file_bank_accounts_v1_accounts_proto_rawDesc = "" +
 	"\rCreateAccount\x12&.bank.accounts.v1.CreateAccountRequest\x1a'.bank.accounts.v1.CreateAccountResponse\x12o\n" +
 	"\x12GetAccountBalances\x12+.bank.accounts.v1.GetAccountBalancesRequest\x1a,.bank.accounts.v1.GetAccountBalancesResponse\x12o\n" +
 	"\x12PatchAccountLimits\x12+.bank.accounts.v1.PatchAccountLimitsRequest\x1a,.bank.accounts.v1.PatchAccountLimitsResponse\x12o\n" +
-	"\x12GetAccountByNumber\x12+.bank.accounts.v1.GetAccountByNumberRequest\x1a,.bank.accounts.v1.GetAccountByNumberResponse2\xe9\x04\n" +
+	"\x12GetAccountByNumber\x12+.bank.accounts.v1.GetAccountByNumberRequest\x1a,.bank.accounts.v1.GetAccountByNumberResponse2\xe9\x05\n" +
 	"\x17InternalAccountsService\x12\x8a\x01\n" +
 	"\x1bOpenAccountWithOpeningBonus\x124.bank.accounts.v1.OpenAccountWithOpeningBonusRequest\x1a5.bank.accounts.v1.OpenAccountWithOpeningBonusResponse\x12\x84\x01\n" +
 	"\x19ValidateAccountsAndLimits\x122.bank.accounts.v1.ValidateAccountsAndLimitsRequest\x1a3.bank.accounts.v1.ValidateAccountsAndLimitsResponse\x12Z\n" +
 	"\vReserveHold\x12$.bank.accounts.v1.ReserveHoldRequest\x1a%.bank.accounts.v1.ReserveHoldResponse\x12Z\n" +
 	"\vReleaseHold\x12$.bank.accounts.v1.ReleaseHoldRequest\x1a%.bank.accounts.v1.ReleaseHoldResponse\x12\x81\x01\n" +
-	"\x18BatchGetAccountSummaries\x121.bank.accounts.v1.BatchGetAccountSummariesRequest\x1a2.bank.accounts.v1.BatchGetAccountSummariesResponseBk\n" +
+	"\x18BatchGetAccountSummaries\x121.bank.accounts.v1.BatchGetAccountSummariesRequest\x1a2.bank.accounts.v1.BatchGetAccountSummariesResponse\x12~\n" +
+	"\x17ResolveAccountOwnership\x120.bank.accounts.v1.ResolveAccountOwnershipRequest\x1a1.bank.accounts.v1.ResolveAccountOwnershipResponseBk\n" +
 	"\x10bank.accounts.v1B\rAccountsProtoP\x01ZFgithub.com/tagoKoder/bank-contracts/gen/go/bank/accounts/v1;accountsv1b\x06proto3"
 
 var (
@@ -2688,7 +2801,7 @@ func file_bank_accounts_v1_accounts_proto_rawDescGZIP() []byte {
 }
 
 var file_bank_accounts_v1_accounts_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_bank_accounts_v1_accounts_proto_msgTypes = make([]protoimpl.MessageInfo, 36)
+var file_bank_accounts_v1_accounts_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
 var file_bank_accounts_v1_accounts_proto_goTypes = []any{
 	(RiskSegment)(0),                            // 0: bank.accounts.v1.RiskSegment
 	(CustomerStatus)(0),                         // 1: bank.accounts.v1.CustomerStatus
@@ -2730,45 +2843,47 @@ var file_bank_accounts_v1_accounts_proto_goTypes = []any{
 	(*GetAccountByNumberResponse)(nil),          // 37: bank.accounts.v1.GetAccountByNumberResponse
 	(*OpenAccountWithOpeningBonusRequest)(nil),  // 38: bank.accounts.v1.OpenAccountWithOpeningBonusRequest
 	(*OpenAccountWithOpeningBonusResponse)(nil), // 39: bank.accounts.v1.OpenAccountWithOpeningBonusResponse
-	(*wrapperspb.StringValue)(nil),              // 40: google.protobuf.StringValue
-	(*wrapperspb.BoolValue)(nil),                // 41: google.protobuf.BoolValue
-	(*timestamppb.Timestamp)(nil),               // 42: google.protobuf.Timestamp
+	(*ResolveAccountOwnershipRequest)(nil),      // 40: bank.accounts.v1.ResolveAccountOwnershipRequest
+	(*ResolveAccountOwnershipResponse)(nil),     // 41: bank.accounts.v1.ResolveAccountOwnershipResponse
+	(*wrapperspb.StringValue)(nil),              // 42: google.protobuf.StringValue
+	(*wrapperspb.BoolValue)(nil),                // 43: google.protobuf.BoolValue
+	(*timestamppb.Timestamp)(nil),               // 44: google.protobuf.Timestamp
 }
 var file_bank_accounts_v1_accounts_proto_depIdxs = []int32{
 	0,  // 0: bank.accounts.v1.CreateCustomerRequest.risk_segment:type_name -> bank.accounts.v1.RiskSegment
 	5,  // 1: bank.accounts.v1.CreateCustomerRequest.address:type_name -> bank.accounts.v1.CustomerAddressCreate
-	40, // 2: bank.accounts.v1.PatchCustomerRequest.full_name:type_name -> google.protobuf.StringValue
+	42, // 2: bank.accounts.v1.PatchCustomerRequest.full_name:type_name -> google.protobuf.StringValue
 	8,  // 3: bank.accounts.v1.PatchCustomerRequest.risk_segment:type_name -> bank.accounts.v1.RiskSegmentValue
 	9,  // 4: bank.accounts.v1.PatchCustomerRequest.customer_status:type_name -> bank.accounts.v1.CustomerStatusValue
 	10, // 5: bank.accounts.v1.PatchCustomerRequest.contact:type_name -> bank.accounts.v1.CustomerContactPatch
 	11, // 6: bank.accounts.v1.PatchCustomerRequest.preferences:type_name -> bank.accounts.v1.PreferencesPatch
 	0,  // 7: bank.accounts.v1.RiskSegmentValue.value:type_name -> bank.accounts.v1.RiskSegment
 	1,  // 8: bank.accounts.v1.CustomerStatusValue.value:type_name -> bank.accounts.v1.CustomerStatus
-	40, // 9: bank.accounts.v1.CustomerContactPatch.email:type_name -> google.protobuf.StringValue
-	40, // 10: bank.accounts.v1.CustomerContactPatch.phone:type_name -> google.protobuf.StringValue
+	42, // 9: bank.accounts.v1.CustomerContactPatch.email:type_name -> google.protobuf.StringValue
+	42, // 10: bank.accounts.v1.CustomerContactPatch.phone:type_name -> google.protobuf.StringValue
 	12, // 11: bank.accounts.v1.PreferencesPatch.channel:type_name -> bank.accounts.v1.PreferenceChannelValue
-	41, // 12: bank.accounts.v1.PreferencesPatch.opt_in:type_name -> google.protobuf.BoolValue
+	43, // 12: bank.accounts.v1.PreferencesPatch.opt_in:type_name -> google.protobuf.BoolValue
 	2,  // 13: bank.accounts.v1.PreferenceChannelValue.value:type_name -> bank.accounts.v1.PreferenceChannel
 	3,  // 14: bank.accounts.v1.CreateAccountRequest.product_type:type_name -> bank.accounts.v1.ProductType
 	18, // 15: bank.accounts.v1.ListAccountsResponse.accounts:type_name -> bank.accounts.v1.AccountView
-	42, // 16: bank.accounts.v1.AccountView.opened_at:type_name -> google.protobuf.Timestamp
-	42, // 17: bank.accounts.v1.AccountView.updated_at:type_name -> google.protobuf.Timestamp
+	44, // 16: bank.accounts.v1.AccountView.opened_at:type_name -> google.protobuf.Timestamp
+	44, // 17: bank.accounts.v1.AccountView.updated_at:type_name -> google.protobuf.Timestamp
 	19, // 18: bank.accounts.v1.AccountView.balances:type_name -> bank.accounts.v1.AccountBalances
 	19, // 19: bank.accounts.v1.GetAccountBalancesResponse.balances:type_name -> bank.accounts.v1.AccountBalances
-	40, // 20: bank.accounts.v1.PatchAccountLimitsRequest.daily_out:type_name -> google.protobuf.StringValue
-	40, // 21: bank.accounts.v1.PatchAccountLimitsRequest.daily_in:type_name -> google.protobuf.StringValue
-	40, // 22: bank.accounts.v1.ValidateAccountsAndLimitsResponse.reason:type_name -> google.protobuf.StringValue
-	40, // 23: bank.accounts.v1.HoldRequest.reason:type_name -> google.protobuf.StringValue
+	42, // 20: bank.accounts.v1.PatchAccountLimitsRequest.daily_out:type_name -> google.protobuf.StringValue
+	42, // 21: bank.accounts.v1.PatchAccountLimitsRequest.daily_in:type_name -> google.protobuf.StringValue
+	42, // 22: bank.accounts.v1.ValidateAccountsAndLimitsResponse.reason:type_name -> google.protobuf.StringValue
+	42, // 23: bank.accounts.v1.HoldRequest.reason:type_name -> google.protobuf.StringValue
 	26, // 24: bank.accounts.v1.ReserveHoldRequest.hold:type_name -> bank.accounts.v1.HoldRequest
 	26, // 25: bank.accounts.v1.ReleaseHoldRequest.hold:type_name -> bank.accounts.v1.HoldRequest
-	40, // 26: bank.accounts.v1.ReserveHoldResponse.status:type_name -> google.protobuf.StringValue
-	40, // 27: bank.accounts.v1.ReleaseHoldResponse.status:type_name -> google.protobuf.StringValue
-	41, // 28: bank.accounts.v1.BatchGetAccountSummariesRequest.include_inactive:type_name -> google.protobuf.BoolValue
+	42, // 26: bank.accounts.v1.ReserveHoldResponse.status:type_name -> google.protobuf.StringValue
+	42, // 27: bank.accounts.v1.ReleaseHoldResponse.status:type_name -> google.protobuf.StringValue
+	43, // 28: bank.accounts.v1.BatchGetAccountSummariesRequest.include_inactive:type_name -> google.protobuf.BoolValue
 	3,  // 29: bank.accounts.v1.AccountSummary.product_type:type_name -> bank.accounts.v1.ProductType
-	40, // 30: bank.accounts.v1.MissingAccount.reason:type_name -> google.protobuf.StringValue
+	42, // 30: bank.accounts.v1.MissingAccount.reason:type_name -> google.protobuf.StringValue
 	32, // 31: bank.accounts.v1.BatchGetAccountSummariesResponse.accounts:type_name -> bank.accounts.v1.AccountSummary
 	33, // 32: bank.accounts.v1.BatchGetAccountSummariesResponse.missing:type_name -> bank.accounts.v1.MissingAccount
-	41, // 33: bank.accounts.v1.GetAccountByNumberRequest.include_inactive:type_name -> google.protobuf.BoolValue
+	43, // 33: bank.accounts.v1.GetAccountByNumberRequest.include_inactive:type_name -> google.protobuf.BoolValue
 	3,  // 34: bank.accounts.v1.AccountLookup.product_type:type_name -> bank.accounts.v1.ProductType
 	36, // 35: bank.accounts.v1.GetAccountByNumberResponse.account:type_name -> bank.accounts.v1.AccountLookup
 	3,  // 36: bank.accounts.v1.OpenAccountWithOpeningBonusRequest.product_type:type_name -> bank.accounts.v1.ProductType
@@ -2784,20 +2899,22 @@ var file_bank_accounts_v1_accounts_proto_depIdxs = []int32{
 	27, // 46: bank.accounts.v1.InternalAccountsService.ReserveHold:input_type -> bank.accounts.v1.ReserveHoldRequest
 	28, // 47: bank.accounts.v1.InternalAccountsService.ReleaseHold:input_type -> bank.accounts.v1.ReleaseHoldRequest
 	31, // 48: bank.accounts.v1.InternalAccountsService.BatchGetAccountSummaries:input_type -> bank.accounts.v1.BatchGetAccountSummariesRequest
-	6,  // 49: bank.accounts.v1.CustomersService.CreateCustomer:output_type -> bank.accounts.v1.CreateCustomerResponse
-	13, // 50: bank.accounts.v1.CustomersService.PatchCustomer:output_type -> bank.accounts.v1.PatchCustomerResponse
-	17, // 51: bank.accounts.v1.AccountsService.ListAccounts:output_type -> bank.accounts.v1.ListAccountsResponse
-	15, // 52: bank.accounts.v1.AccountsService.CreateAccount:output_type -> bank.accounts.v1.CreateAccountResponse
-	21, // 53: bank.accounts.v1.AccountsService.GetAccountBalances:output_type -> bank.accounts.v1.GetAccountBalancesResponse
-	23, // 54: bank.accounts.v1.AccountsService.PatchAccountLimits:output_type -> bank.accounts.v1.PatchAccountLimitsResponse
-	37, // 55: bank.accounts.v1.AccountsService.GetAccountByNumber:output_type -> bank.accounts.v1.GetAccountByNumberResponse
-	39, // 56: bank.accounts.v1.InternalAccountsService.OpenAccountWithOpeningBonus:output_type -> bank.accounts.v1.OpenAccountWithOpeningBonusResponse
-	25, // 57: bank.accounts.v1.InternalAccountsService.ValidateAccountsAndLimits:output_type -> bank.accounts.v1.ValidateAccountsAndLimitsResponse
-	29, // 58: bank.accounts.v1.InternalAccountsService.ReserveHold:output_type -> bank.accounts.v1.ReserveHoldResponse
-	30, // 59: bank.accounts.v1.InternalAccountsService.ReleaseHold:output_type -> bank.accounts.v1.ReleaseHoldResponse
-	34, // 60: bank.accounts.v1.InternalAccountsService.BatchGetAccountSummaries:output_type -> bank.accounts.v1.BatchGetAccountSummariesResponse
-	49, // [49:61] is the sub-list for method output_type
-	37, // [37:49] is the sub-list for method input_type
+	40, // 49: bank.accounts.v1.InternalAccountsService.ResolveAccountOwnership:input_type -> bank.accounts.v1.ResolveAccountOwnershipRequest
+	6,  // 50: bank.accounts.v1.CustomersService.CreateCustomer:output_type -> bank.accounts.v1.CreateCustomerResponse
+	13, // 51: bank.accounts.v1.CustomersService.PatchCustomer:output_type -> bank.accounts.v1.PatchCustomerResponse
+	17, // 52: bank.accounts.v1.AccountsService.ListAccounts:output_type -> bank.accounts.v1.ListAccountsResponse
+	15, // 53: bank.accounts.v1.AccountsService.CreateAccount:output_type -> bank.accounts.v1.CreateAccountResponse
+	21, // 54: bank.accounts.v1.AccountsService.GetAccountBalances:output_type -> bank.accounts.v1.GetAccountBalancesResponse
+	23, // 55: bank.accounts.v1.AccountsService.PatchAccountLimits:output_type -> bank.accounts.v1.PatchAccountLimitsResponse
+	37, // 56: bank.accounts.v1.AccountsService.GetAccountByNumber:output_type -> bank.accounts.v1.GetAccountByNumberResponse
+	39, // 57: bank.accounts.v1.InternalAccountsService.OpenAccountWithOpeningBonus:output_type -> bank.accounts.v1.OpenAccountWithOpeningBonusResponse
+	25, // 58: bank.accounts.v1.InternalAccountsService.ValidateAccountsAndLimits:output_type -> bank.accounts.v1.ValidateAccountsAndLimitsResponse
+	29, // 59: bank.accounts.v1.InternalAccountsService.ReserveHold:output_type -> bank.accounts.v1.ReserveHoldResponse
+	30, // 60: bank.accounts.v1.InternalAccountsService.ReleaseHold:output_type -> bank.accounts.v1.ReleaseHoldResponse
+	34, // 61: bank.accounts.v1.InternalAccountsService.BatchGetAccountSummaries:output_type -> bank.accounts.v1.BatchGetAccountSummariesResponse
+	41, // 62: bank.accounts.v1.InternalAccountsService.ResolveAccountOwnership:output_type -> bank.accounts.v1.ResolveAccountOwnershipResponse
+	50, // [50:63] is the sub-list for method output_type
+	37, // [37:50] is the sub-list for method input_type
 	37, // [37:37] is the sub-list for extension type_name
 	37, // [37:37] is the sub-list for extension extendee
 	0,  // [0:37] is the sub-list for field type_name
@@ -2814,7 +2931,7 @@ func file_bank_accounts_v1_accounts_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_bank_accounts_v1_accounts_proto_rawDesc), len(file_bank_accounts_v1_accounts_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   36,
+			NumMessages:   38,
 			NumExtensions: 0,
 			NumServices:   3,
 		},

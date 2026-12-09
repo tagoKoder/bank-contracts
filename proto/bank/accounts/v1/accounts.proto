@@ -55,6 +55,8 @@ service InternalAccountsService {
   rpc ReleaseHold(ReleaseHoldRequest) returns (ReleaseHoldResponse);
 
   rpc BatchGetAccountSummaries(BatchGetAccountSummariesRequest) returns (BatchGetAccountSummariesResponse);
+
+  rpc ResolveAccountOwnership(ResolveAccountOwnershipRequest) returns (ResolveAccountOwnershipResponse);
 }
 
 // =========================================================
@@ -352,4 +354,14 @@ message OpenAccountWithOpeningBonusResponse {
   string account_number = 2;
   string bonus_journal_id = 3;
   string status = 4;
+}
+
+message ResolveAccountOwnershipRequest {
+  string account_id = 1;
+}
+
+message ResolveAccountOwnershipResponse {
+  string account_id = 1;
+  string owner_customer_id = 2;
+  string account_status = 3;
 }
