@@ -10,7 +10,7 @@
 
     <groupId>com.tagokoder</groupId>
     <artifactId>bank-contracts-java</artifactId>
-    <version>0.7.0</version>
+    <version>0.8.0</version>
     <packaging>jar</packaging>
 
     <name>Imaginary Bank gRPC Contracts</name>
